@@ -7,8 +7,9 @@
   "theme_color": "#090807",
   "icons": [
     {
-      "src": "/assets/badge-official.png",
-      "sizes": "512x512",
+      "src": "/assets/badges/official.png",
+"sizes": "512x512",
+"type": "image/png",
       "type": "image/png",
       "purpose": "any maskable"
     }
