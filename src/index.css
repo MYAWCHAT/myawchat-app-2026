@@ -1,0 +1,225 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-display: "Cinzel", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Luxury Metallic Text Gradients */
+.text-gold-metallic {
+  background: linear-gradient(135deg, #FFF3C4 0%, #F4CE6A 35%, #D49B27 70%, #FBE59C 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-charm-metallic {
+  background: linear-gradient(135deg, #FFE4F3 0%, #F9A8D4 40%, #C084FC 80%, #FBCFE8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Custom Scrollbar for horizontal carousel */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Specular shimmer sweep for crystal and gold buttons */
+@keyframes shimmer-sweep {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-20deg);
+  }
+}
+
+.animate-shimmer {
+  animation: shimmer-sweep 3.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@keyframes badge-light-hit {
+  0% {
+    transform: translateX(-160%) skewX(-24deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.95;
+  }
+  55% {
+    transform: translateX(260%) skewX(-24deg);
+    opacity: 0.9;
+  }
+  56%, 100% {
+    transform: translateX(260%) skewX(-24deg);
+    opacity: 0;
+  }
+}
+
+.animate-badge-shine {
+  animation: badge-light-hit 2.1s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-shimmer,
+  .animate-badge-shine {
+    animation: none;
+  }
+}
+
+/* Luxury 3D Glossy Surfaces & Tactile Buttons */
+.gloss-banner {
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    0 14px 36px rgba(0, 194, 168, 0.28),
+    inset 0 1px 0 rgba(255, 248, 214, 0.5),
+    inset 0 -10px 24px rgba(0, 0, 0, 0.4);
+}
+
+.gloss-banner::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -40%;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.24), transparent);
+  transform: skewX(-20deg);
+  animation: shimmer-sweep 3.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  pointer-events: none;
+}
+
+.card-3d {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.035));
+  border: 1px solid rgba(244, 206, 106, 0.44);
+  backdrop-filter: blur(12px);
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.48),
+    inset 0 1px 0 rgba(255, 248, 214, 0.32);
+}
+
+.btn-3d {
+  box-shadow:
+    0 5px 0 #7a580b,
+    0 10px 20px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.btn-3d:active {
+  transform: translateY(3px);
+  box-shadow:
+    0 2px 0 #7a580b,
+    0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+.gloss-gold {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(145deg, #fff8d6, #ffd700, #b8860b, #fff3a0, #ff8a00);
+  box-shadow:
+    0 12px 30px rgba(255, 215, 0, 0.45),
+    inset 0 2px 0 #ffffff,
+    inset 0 -6px 14px rgba(120, 70, 0, 0.55);
+}
+
+.gloss-gold::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -30%;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85), transparent);
+  transform: skewX(-20deg);
+  animation: shimmer-sweep 2.6s infinite;
+  pointer-events: none;
+}
+
+.card-gold {
+  background: linear-gradient(160deg, rgba(255, 215, 0, 0.2), rgba(0, 20, 22, 0.85));
+  border: 1.5px solid rgba(255, 215, 0, 0.78);
+  box-shadow:
+    0 10px 25px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.btn-gold {
+  background: linear-gradient(180deg, #fff6a0, #ffd700, #b8860b);
+  color: #000000;
+  font-weight: 900;
+  box-shadow:
+    0 4px 0 #6b4a00,
+    0 8px 18px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 #ffffff;
+  transition: transform 0.12s ease;
+}
+
+.btn-gold:active {
+  transform: translateY(3px);
+}
+
+/* HD 22px Glossy Profile Gender & Level Badges */
+.profile-badge-gloss {
+  position: relative;
+  overflow: hidden;
+  height: 22px;
+  font-size: 12px;
+  font-weight: 800;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.5));
+}
+
+.profile-badge-gloss::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 52%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.08) 100%);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.profile-gender-gloss {
+  position: relative;
+  overflow: hidden;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.5));
+}
+
+.profile-gender-gloss::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 52%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.08) 100%);
+  opacity: 0.5;
+  pointer-events: none;
+}
+

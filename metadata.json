@@ -1,0 +1,10 @@
+{
+  "name": "Remix Elite Level Hub",
+  "description": "Track Wealth and Charm levels with interactive progress bars, unlockable rewards, and premium badges in one sleek interface.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
