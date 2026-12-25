@@ -246,8 +246,7 @@ export function SmixeCat({
   );
 }
 
-export const OFFICIAL_MASCOT_IMAGE = '/assets/images/IMG-20261218-WA0000(1).jpg';
-
+export const OFFICIAL_MASCOT_IMAGE = '/assets/images/myaw-cat.jpg';
 /**
  * Compact App Icon featuring the official MYAW CHAT Cat Mascot emblem
  */
